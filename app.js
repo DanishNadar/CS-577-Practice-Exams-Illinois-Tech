@@ -6,6 +6,7 @@ const letters = 'ABCD';
 const stateKey = 'cs577State';
 const studyIdKey = 'cs577StudyId';
 const legacyHistoryKey = 'cs577History';
+const themeKey = 'cs577Theme';
 const examDate = new Date(2026, 11, 7);
 const secondsPerQuestion = 144;
 const syncDelayMs = 1200;
@@ -353,6 +354,17 @@ function useKey() {
   syncNow().then(render);
 }
 
+function setTheme(name) {
+  document.documentElement.dataset.theme = name;
+  localStorage.setItem(themeKey, name);
+  markTheme();
+}
+
+function markTheme() {
+  const active = document.documentElement.dataset.theme || 'dual';
+  document.querySelectorAll('.themes button').forEach(b => b.classList.toggle('on', b.dataset.arg === active));
+}
+
 function toast(message) {
   const el = document.createElement('div');
   el.className = 'toast';
@@ -375,6 +387,7 @@ const actions = {
   results: () => finishAttempt(false),
   copyKey,
   useKey,
+  theme: setTheme,
 };
 
 // ---------- views ----------
@@ -585,5 +598,6 @@ window.addEventListener('pageshow', event => { if (event.persisted && screen ===
 localStorage.setItem(studyIdKey, studyId);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js');
 setSyncStatus('local');
+markTheme();
 render();
 syncNow();
