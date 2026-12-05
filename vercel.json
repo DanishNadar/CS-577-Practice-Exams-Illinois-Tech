@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/", "destination": "/CS577_Practice_App.html" }]
+}
